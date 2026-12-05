@@ -7,12 +7,14 @@ if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
-define('SS_ksf_FA_HRM_Performance', 191 << 8);
+if (!defined('SS_ksf_FA_HRM')) {
+    define('SS_ksf_FA_HRM', 117 << 8);
+}
 if (!defined('SA_HRM_PERFORMANCE_VIEW')) {
-    define('SA_HRM_PERFORMANCE_VIEW', SS_ksf_FA_HRM_Performance | 1);
-    define('SA_HRM_PERFORMANCE_MANAGE', SS_ksf_FA_HRM_Performance | 2);
-    define('SA_HRM_PERFORMANCE_REVIEW', SS_ksf_FA_HRM_Performance | 3);
-    define('SA_HRM_PERFORMANCE_ADMIN', SS_ksf_FA_HRM_Performance | 4);
+    define('SA_HRM_PERFORMANCE_VIEW', SS_ksf_FA_HRM | 18);
+    define('SA_HRM_PERFORMANCE_MANAGE', SS_ksf_FA_HRM | 19);
+    define('SA_HRM_PERFORMANCE_REVIEW', SS_ksf_FA_HRM | 20);
+    define('SA_HRM_PERFORMANCE_ADMIN', SS_ksf_FA_HRM | 21);
 }
 class hooks_ksf_FA_HRM_Performance extends hooks {
     const RESPONDERS = array('RELATED_TO_FIELDS', 'PERFORMANCE_RESOLVE', 'PERFORMANCE_FIELDS', 'PERFORMANCE_LIST');
@@ -21,7 +23,7 @@ class hooks_ksf_FA_HRM_Performance extends hooks {
     function install_tabs($app) { }
     function install_options($app) { }
     function install_access() {
-        $security_sections[SS_ksf_FA_HRM_Performance] = _("Performance Management");
+        $security_sections[SS_ksf_FA_HRM] = _("HRM Management");
         $security_areas['SA_HRM_PERFORMANCE_VIEW'] = array(SA_HRM_PERFORMANCE_VIEW, _("View performance reviews"));
         $security_areas['SA_HRM_PERFORMANCE_MANAGE'] = array(SA_HRM_PERFORMANCE_MANAGE, _("Manage performance reviews"));
         $security_areas['SA_HRM_PERFORMANCE_REVIEW'] = array(SA_HRM_PERFORMANCE_REVIEW, _("Conduct reviews"));
@@ -41,7 +43,7 @@ class hooks_ksf_FA_HRM_Performance extends hooks {
     }
     public function getModuleConstants(&$data, $opts = null) {
         $data['constants'] = array(
-            'SS_ksf_FA_HRM_Performance' => SS_ksf_FA_HRM_Performance,
+            'SS_ksf_FA_HRM' => SS_ksf_FA_HRM,
             'SA_HRM_PERFORMANCE_VIEW' => SA_HRM_PERFORMANCE_VIEW,
             'SA_HRM_PERFORMANCE_MANAGE' => SA_HRM_PERFORMANCE_MANAGE,
             'SA_HRM_PERFORMANCE_REVIEW' => SA_HRM_PERFORMANCE_REVIEW,
