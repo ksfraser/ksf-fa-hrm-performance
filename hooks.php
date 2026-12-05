@@ -7,14 +7,14 @@ if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
-if (!defined('SS_ksf_FA_HRM')) {
-    define('SS_ksf_FA_HRM', 117 << 8);
+if (!defined('SS_KSF_HRM')) {
+    define('SS_KSF_HRM', 117 << 8);
 }
-if (!defined('SA_HRM_PERFORMANCE_VIEW')) {
-    define('SA_HRM_PERFORMANCE_VIEW', SS_ksf_FA_HRM | 18);
-    define('SA_HRM_PERFORMANCE_MANAGE', SS_ksf_FA_HRM | 19);
-    define('SA_HRM_PERFORMANCE_REVIEW', SS_ksf_FA_HRM | 20);
-    define('SA_HRM_PERFORMANCE_ADMIN', SS_ksf_FA_HRM | 21);
+if (!defined('SA_KSF_HRM_PERFORMANCE_VIEW')) {
+    define('SA_KSF_HRM_PERFORMANCE_VIEW', SS_KSF_HRM | 18);
+    define('SA_KSF_HRM_PERFORMANCE_MANAGE', SS_KSF_HRM | 19);
+    define('SA_KSF_HRM_PERFORMANCE_REVIEW', SS_KSF_HRM | 20);
+    define('SA_KSF_HRM_PERFORMANCE_ADMIN', SS_KSF_HRM | 21);
 }
 class hooks_ksf_FA_HRM_Performance extends hooks {
     const RESPONDERS = array('RELATED_TO_FIELDS', 'PERFORMANCE_RESOLVE', 'PERFORMANCE_FIELDS', 'PERFORMANCE_LIST');
@@ -23,11 +23,11 @@ class hooks_ksf_FA_HRM_Performance extends hooks {
     function install_tabs($app) { }
     function install_options($app) { }
     function install_access() {
-        $security_sections[SS_ksf_FA_HRM] = _("HRM Management");
-        $security_areas['SA_HRM_PERFORMANCE_VIEW'] = array(SA_HRM_PERFORMANCE_VIEW, _("View performance reviews"));
-        $security_areas['SA_HRM_PERFORMANCE_MANAGE'] = array(SA_HRM_PERFORMANCE_MANAGE, _("Manage performance reviews"));
-        $security_areas['SA_HRM_PERFORMANCE_REVIEW'] = array(SA_HRM_PERFORMANCE_REVIEW, _("Conduct reviews"));
-        $security_areas['SA_HRM_PERFORMANCE_ADMIN'] = array(SA_HRM_PERFORMANCE_ADMIN, _("Administer performance"));
+        $security_sections[SS_KSF_HRM] = _("HRM Management");
+        $security_areas['SA_KSF_HRM_PERFORMANCE_VIEW'] = array(SA_KSF_HRM_PERFORMANCE_VIEW, _("View performance reviews"));
+        $security_areas['SA_KSF_HRM_PERFORMANCE_MANAGE'] = array(SA_KSF_HRM_PERFORMANCE_MANAGE, _("Manage performance reviews"));
+        $security_areas['SA_KSF_HRM_PERFORMANCE_REVIEW'] = array(SA_KSF_HRM_PERFORMANCE_REVIEW, _("Conduct reviews"));
+        $security_areas['SA_KSF_HRM_PERFORMANCE_ADMIN'] = array(SA_KSF_HRM_PERFORMANCE_ADMIN, _("Administer performance"));
         return array($security_areas, $security_sections);
     }
     function activate_extension($company, $check_only = true) {
@@ -43,11 +43,11 @@ class hooks_ksf_FA_HRM_Performance extends hooks {
     }
     public function getModuleConstants(&$data, $opts = null) {
         $data['constants'] = array(
-            'SS_ksf_FA_HRM' => SS_ksf_FA_HRM,
-            'SA_HRM_PERFORMANCE_VIEW' => SA_HRM_PERFORMANCE_VIEW,
-            'SA_HRM_PERFORMANCE_MANAGE' => SA_HRM_PERFORMANCE_MANAGE,
-            'SA_HRM_PERFORMANCE_REVIEW' => SA_HRM_PERFORMANCE_REVIEW,
-            'SA_HRM_PERFORMANCE_ADMIN' => SA_HRM_PERFORMANCE_ADMIN,
+            'SS_KSF_HRM' => SS_KSF_HRM,
+            'SA_KSF_HRM_PERFORMANCE_VIEW' => SA_KSF_HRM_PERFORMANCE_VIEW,
+            'SA_KSF_HRM_PERFORMANCE_MANAGE' => SA_KSF_HRM_PERFORMANCE_MANAGE,
+            'SA_KSF_HRM_PERFORMANCE_REVIEW' => SA_KSF_HRM_PERFORMANCE_REVIEW,
+            'SA_KSF_HRM_PERFORMANCE_ADMIN' => SA_KSF_HRM_PERFORMANCE_ADMIN,
         );
         return true;
     }
